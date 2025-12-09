@@ -12,6 +12,8 @@ app.use(express.json());
 app.post("/contato", async (req, res) => {
   const { nome, email, titulo, mensagem } = req.body;
 
+  console.log("✅ Dados recebidos do frontend:", req.body); // DEBUG
+
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -29,9 +31,10 @@ app.post("/contato", async (req, res) => {
 
   try {
     await transporter.sendMail(mailOptions);
+    console.log("📧 Email enviado com sucesso!"); // DEBUG
     res.status(200).json({ message: "Email enviado com sucesso!" });
   } catch (error) {
-    console.log(error);
+    console.error("❌ Erro ao enviar email:", error); // DEBUG
     res.status(500).json({ message: "Erro ao enviar o email." });
   }
 });
